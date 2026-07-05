@@ -16,9 +16,17 @@ from app.core.database import Base, engine
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Buat tabel bila belum ada, lalu seed otomatis jika DB kosong.
-    Base.metadata.create_all(bind=engine)
-    from app.seed import seed_if_empty
-    seed_if_empty()
+    # Dibungkus try/except agar aplikasi TIDAK crash saat DB belum siap
+    # (mis. circuit breaker Supabase / koneksi sementara diblokir). Dengan begitu
+    # container tidak restart-loop yang justru memperparah pemblokiran; koneksi DB
+    # akan dicoba lagi otomatis pada request berikutnya.
+    try:
+        Base.metadata.create_all(bind=engine)
+        from app.seed import seed_if_empty
+        seed_if_empty()
+        print("[startup] Inisialisasi database sukses.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[startup] PERINGATAN: gagal init database, dilewati. Detail: {exc}")
     yield
 
 
