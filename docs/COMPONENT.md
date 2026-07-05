@@ -17,6 +17,7 @@ Semua komponen berada di `frontend/src/components/` dan bersifat reusable.
 | `Pagination` | `page, pageSize, total, totalPages, onPageChange` | Navigasi halaman |
 | `ImageUploader` | `value, onChange, folder` | Upload gambar (drag & drop + preview) |
 | `ThemeSwitcher` | `compact` | Pemilih tema (Light/Dark/Cyberpunk) |
+| `InstallButton` | `variant, always, label` | Tombol pasang aplikasi (PWA) |
 | `ToastViewport` | — | Render toast dari ToastContext |
 | `Breadcrumb` | `items` | Jejak navigasi |
 | `PageHeader` | `title, subtitle, breadcrumb, action` | Header halaman |
@@ -25,8 +26,9 @@ Semua komponen berada di `frontend/src/components/` dan bersifat reusable.
 | Komponen | Kegunaan |
 |----------|----------|
 | `Sidebar` | Navigasi utama (collapse + drawer mobile, filter peran) |
-| `Navbar` | Header: toggle, GlobalSearch, notifikasi, profil |
+| `Navbar` | Header: toggle, GlobalSearch, jam, install, notifikasi, profil |
 | `GlobalSearch` | Pencarian lintas modul (debounced) |
+| `Clock` | Jam & tanggal live mengikuti zona waktu terpilih |
 
 ## Charts (`components/charts/`)
 | Berkas | Kegunaan |

@@ -10,6 +10,7 @@ import Card from '../components/ui/Card.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { EXPORT_COLUMNS } from './responden/constants.js';
 import { pct } from '../helpers/format.js';
+import { formatStamp } from '../helpers/datetime.js';
 
 /**
  * Laporan — pusat ekspor (Excel/PDF/Print) + riwayat aktivitas (audit log).
@@ -129,7 +130,7 @@ export default function Laporan() {
                   <p className="text-sm font-medium">{l.description}</p>
                   <span className="badge bg-elevate text-muted">{l.action}</span>
                 </div>
-                <p className="text-xs text-muted">{l.user} • {l.role} • {l.created_at}</p>
+                <p className="text-xs text-muted">{l.user} • {l.role} • {formatStamp(l.created_at)}</p>
               </li>
             ))}
           </ol>

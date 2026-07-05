@@ -5,6 +5,7 @@ import App from './App.jsx';
 import { ThemeProvider } from './core/ThemeContext.jsx';
 import { AuthProvider } from './core/AuthContext.jsx';
 import { ToastProvider } from './core/ToastContext.jsx';
+import { PrefsProvider } from './core/PrefsContext.jsx';
 import './index.css';
 
 // Registrasi service worker (PWA) — hanya di produksi agar tidak mengganggu HMR dev.
@@ -18,11 +19,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <ThemeProvider>
-        <ToastProvider>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </ToastProvider>
+        <PrefsProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </ToastProvider>
+        </PrefsProvider>
       </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>

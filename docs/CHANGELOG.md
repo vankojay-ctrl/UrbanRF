@@ -12,6 +12,32 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), proyek memakai
 
 ---
 
+## [1.2.0] — Zona Waktu + Install PWA
+### Ditambahkan
+- **Zona Waktu** — selektor zona waktu (WIB/WITA/WIT + beberapa negara), default **WIB (GMT+7)**, di **Pengaturan → Zona Waktu**. Disimpan di localStorage via `PrefsContext`.
+- **Jam live** di navbar mengikuti zona waktu terpilih (`Clock`).
+- **Tombol Install Aplikasi (PWA)** di halaman **Login** (depan) & **Navbar** (`InstallButton` + hook `useInstallPrompt`). iOS menampilkan panduan manual.
+- Helper `datetime.js` (`stampNow`, `formatStamp`) — waktu sadar zona.
+
+### Diperbaiki
+- **Zona waktu CRUD & notifikasi** — stempel waktu audit log & prediksi kini memakai zona terpilih; timestamp backend (UTC/ISO) dikonversi ke zona terpilih saat ditampilkan (sebelumnya tampil UTC/mentah).
+- **Manifest PWA** — ikon memakai SVG agar installable tanpa 404 (referensi PNG yang tidak ada dihapus).
+
+## [1.1.0] — Integrasi REST (audit service layer)
+### Diperbaiki
+Menyelaraskan seluruh Service Layer frontend dengan endpoint backend saat `VITE_USE_MOCK_DATA=false`:
+- `AuthService.login` → **POST /auth/login** (sebelumnya keliru `GET /users` → 404).
+- `DashboardService.overview` → **GET /dashboard** (backend diperkaya: `featureImportance` + `training_info`).
+- `PredictionService.predict` → **POST /predict**; `history` → **GET /predictions** (tangani respons array).
+- `EvaluationService.featureImportance` — aman terhadap respons array/objek.
+- `RespondentService.stats` → **GET /dashboard** (hindari batas pagination).
+- `UploadService` → simpan gambar sebagai base64 (kolom TEXT), tanpa endpoint terpisah.
+- Backend `/evaluation` menambahkan `roc_curve` + `classification_report` (dihitung dari confusion matrix).
+- Backend resilient: startup tidak crash saat DB belum siap (menghindari restart-loop).
+- `security.py` memakai `bcrypt` langsung (bukan passlib) — kompatibel bcrypt 4.x.
+
+---
+
 ## [1.0.0] — Frontend penuh + Backend + Database + Docs
 ### Ditambahkan (Frontend — Batch 3–5)
 - **Preprocessing**: stepper animatif (cleaning/encoding/normalisasi/split), preview encoding, ringkasan split 70:30.

@@ -75,5 +75,5 @@ cd frontend && npm install && npm run dev   # http://localhost:5173
 ## 7. Fitur Tambahan (dari kebutuhan pengguna)
 🔐 Login & Role · 📊 Dashboard interaktif · 🌓 Theme switcher · 🔔 Notifikasi ·
 📜 Audit log · 💾 Auto-save form · 🔎 Global search · 🎛️ Filter dashboard ·
-📈 Animasi chart · 📱 PWA · 🖼️ Upload image · 🔄 Service/Repository pattern ·
-🗄️ SQL kompatibel MySQL/Postgres · ⚙️ config.js + .env.
+📈 Animasi chart · 📱 PWA + tombol Install · 🕐 Zona waktu (WIB/WITA/WIT + negara) ·
+🖼️ Upload image · 🔄 Service/Repository pattern · 🗄️ SQL kompatibel MySQL/Postgres · ⚙️ config.js + .env.

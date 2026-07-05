@@ -1,6 +1,7 @@
 import { createRepository } from '../repositories/createRepository.js';
 import { AuditService } from './AuditService.js';
 import { config } from '../config/config.js';
+import { stampNow } from '../helpers/datetime.js';
 import predictions from '../assets/mock/prediction.json';
 
 /**
@@ -79,7 +80,7 @@ export const PredictionService = {
       predicted_label: result.predicted_label,
       confidence: result.confidence,
       probabilities: result.probabilities,
-      created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      created_at: stampNow(),
     });
 
     AuditService.log({

@@ -7,10 +7,12 @@ import Card from '../components/ui/Card.jsx';
 import ImageUploader from '../components/ui/ImageUploader.jsx';
 import ThemeSwitcher from '../components/ui/ThemeSwitcher.jsx';
 import { useTheme } from '../core/ThemeContext.jsx';
+import { usePrefs } from '../core/PrefsContext.jsx';
 
 const TABS = [
   { key: 'profile', label: 'Profil', icon: 'bi-person' },
   { key: 'theme', label: 'Tema', icon: 'bi-palette' },
+  { key: 'timezone', label: 'Zona Waktu', icon: 'bi-clock' },
   { key: 'dataset', label: 'Dataset', icon: 'bi-database' },
   { key: 'model', label: 'Model', icon: 'bi-diagram-3' },
   { key: 'api', label: 'API', icon: 'bi-hdd-network' },
@@ -41,6 +43,7 @@ export default function Pengaturan() {
         <div>
           {tab === 'profile' && <ProfileTab />}
           {tab === 'theme' && <ThemeTab />}
+          {tab === 'timezone' && <TimezoneTab />}
           {tab === 'dataset' && <ConfigTab section="dataset" />}
           {tab === 'model' && <ConfigTab section="model" />}
           {tab === 'api' && <ConfigTab section="api" />}
@@ -110,6 +113,45 @@ function ThemeTab() {
             </div>
           </button>
         ))}
+      </div>
+    </Card>
+  );
+}
+
+function TimezoneTab() {
+  const { timezone, setTimezone, timezones, formatDateTime } = usePrefs();
+  const { toast } = useToast();
+
+  return (
+    <Card title="Zona Waktu" icon="bi-clock" subtitle="Pilih zona waktu untuk seluruh tampilan tanggal & jam">
+      <div className="max-w-md space-y-4">
+        <div>
+          <label className="label">Zona Waktu / Negara</label>
+          <select
+            className="field"
+            value={timezone}
+            onChange={(e) => {
+              setTimezone(e.target.value);
+              toast('Zona waktu diperbarui.', { type: 'success' });
+            }}
+          >
+            {timezones.map((t) => (
+              <option key={t.tz} value={t.tz}>{t.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="rounded-xl border border-border bg-surface p-4">
+          <p className="text-sm text-muted">Waktu saat ini</p>
+          <p className="font-display text-xl font-bold">
+            {formatDateTime(new Date(), { dateStyle: 'full', timeStyle: 'medium' })}
+          </p>
+          <p className="mt-1 text-xs text-muted">Zona: {timezone}</p>
+        </div>
+
+        <p className="text-xs text-muted">
+          <i className="bi bi-info-circle" /> Memengaruhi jam di navbar, waktu prediksi, dan riwayat aktivitas.
+        </p>
       </div>
     </Card>
   );

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import GlobalSearch from './GlobalSearch.jsx';
+import Clock from './Clock.jsx';
 import ThemeSwitcher from '../ui/ThemeSwitcher.jsx';
+import InstallButton from '../ui/InstallButton.jsx';
 import { useAuth } from '../../core/AuthContext.jsx';
 import { AuditService } from '../../services/AuditService.js';
+import { formatStamp } from '../../helpers/datetime.js';
 
 /**
  * Navbar — header atas: toggle sidebar, pencarian global, tema,
@@ -27,6 +30,8 @@ export default function Navbar({ onToggleSidebar, onToggleMobile }) {
       <div className="flex-1 sm:hidden" />
 
       <div className="flex items-center gap-1.5">
+        <Clock />
+        <InstallButton variant="ghost" className="!py-2" />
         <ThemeSwitcher compact />
         <NotificationBell />
         <ProfileMenu user={user} onLogout={logout} />
@@ -76,7 +81,7 @@ function NotificationBell() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm">{it.description}</p>
                   <p className="text-xs text-muted">
-                    {it.user} • {it.created_at}
+                    {it.user} • {formatStamp(it.created_at)}
                   </p>
                 </div>
               </div>

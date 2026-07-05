@@ -28,7 +28,8 @@ Urban-RF/
 🔐 Login & Role (Admin/Peneliti) · 📊 Dashboard interaktif · 🌓 3 Tema (Light/Dark/Cyberpunk) ·
 👥 Data Responden CRUD + import/export Excel & PDF · ⚙️ Preprocessing · 🌳 Training Random Forest ·
 🔮 Prediksi + probability · 📈 Evaluasi (ROC, confusion matrix) · 📄 Laporan + Audit Log ·
-🖼️ Upload image · 🔔 Notifikasi · 🔎 Global Search · 📱 PWA.
+🖼️ Upload image · 🔔 Notifikasi · 🔎 Global Search · 🕐 Zona waktu (WIB/WITA/WIT + negara) ·
+📱 PWA + tombol Install Aplikasi.
 
 ## Mulai Cepat
 

@@ -7,6 +7,7 @@ import Badge from '../components/ui/Badge.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { config } from '../config/config.js';
 import { pct } from '../helpers/format.js';
+import { formatStamp } from '../helpers/datetime.js';
 import {
   PENDIDIKAN, PENDAPATAN, FEATURE_FIELDS, EMPTY_RESPONDENT,
 } from './responden/constants.js';
@@ -156,7 +157,7 @@ export default function Prediksi() {
                     <td className="px-2 py-2 font-medium">{h.nama}</td>
                     <td className="px-2 py-2"><Badge urbanClass={h.predicted} dot>{h.predicted_label}</Badge></td>
                     <td className="px-2 py-2 font-semibold">{pct(h.confidence)}</td>
-                    <td className="px-2 py-2 text-muted">{h.created_at}</td>
+                    <td className="px-2 py-2 text-muted">{formatStamp(h.created_at)}</td>
                   </tr>
                 ))}
               </tbody>

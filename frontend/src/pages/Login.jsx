@@ -4,6 +4,7 @@ import { useAuth } from '../core/AuthContext.jsx';
 import { useToast } from '../core/ToastContext.jsx';
 import { AuthService } from '../services/AuthService.js';
 import ThemeSwitcher from '../components/ui/ThemeSwitcher.jsx';
+import InstallButton from '../components/ui/InstallButton.jsx';
 import { config } from '../config/config.js';
 
 /**
@@ -86,7 +87,8 @@ export default function Login() {
 
       {/* Panel form */}
       <div className="relative flex items-center justify-center p-6">
-        <div className="absolute right-5 top-5">
+        <div className="absolute right-5 top-5 flex items-center gap-2">
+          <InstallButton variant="outline" always label="Install App" className="!py-2" />
           <ThemeSwitcher />
         </div>
 

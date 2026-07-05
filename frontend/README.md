@@ -23,8 +23,9 @@ Frontend aplikasi web untuk mengklasifikasikan **motif urbanisasi pemuda** mengg
 - 📄 **Laporan** — export Excel/PDF/Print + timeline Audit Log
 - ⚙️ **Pengaturan** — profil (+upload avatar), tema, konfigurasi dataset/model/API
 - 🖼️ **Upload Image** — komponen `ImageUploader` reusable (drag & drop + preview)
+- 🕐 **Zona Waktu** — pilih WIB/WITA/WIT + negara (default GMT+7), jam live di navbar
 - 💾 **Auto-save** form + **validators**
-- 📱 **PWA** — installable (manifest + service worker)
+- 📱 **PWA** — installable + tombol **Install Aplikasi** (Login & navbar)
 - 🔄 **Service Layer + Repository Pattern** — pindah mock → REST cukup ubah 1 flag
 
 ## 🧱 Tech Stack

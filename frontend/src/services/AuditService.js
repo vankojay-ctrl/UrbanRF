@@ -1,5 +1,6 @@
 import { config } from '../config/config.js';
 import { storage } from '../helpers/storage.js';
+import { stampNow } from '../helpers/datetime.js';
 import seed from '../assets/mock/activity_logs.json';
 
 /**
@@ -9,17 +10,11 @@ import seed from '../assets/mock/activity_logs.json';
  */
 const KEY = config.STORAGE_KEYS.AUDIT;
 
-function now() {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-}
-
 export const AuditService = {
-  /** Catat aktivitas baru. */
+  /** Catat aktivitas baru (stempel waktu mengikuti zona waktu terpilih). */
   log({ action, description, icon = 'bi-activity', user = 'Sistem', role = '-' }) {
     const list = storage.get(KEY, []);
-    const entry = { id: Date.now(), user, role, action, description, icon, created_at: now() };
+    const entry = { id: Date.now(), user, role, action, description, icon, created_at: stampNow() };
     list.unshift(entry);
     storage.set(KEY, list.slice(0, 200)); // batasi agar tidak membengkak
     return entry;
