@@ -13,8 +13,10 @@ export const EvaluationService = {
     return evalRepo.document();
   },
 
-  featureImportance() {
-    return fiRepo.list().then((r) => r.items);
+  async featureImportance() {
+    // Backend REST mengembalikan array; MockRepository mengembalikan { items }.
+    const r = await fiRepo.list();
+    return Array.isArray(r) ? r : r.items ?? [];
   },
 
   async summary() {

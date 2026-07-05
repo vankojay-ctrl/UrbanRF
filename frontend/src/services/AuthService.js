@@ -14,6 +14,35 @@ const SESSION = config.STORAGE_KEYS.SESSION;
 
 export const AuthService = {
   async login({ username, password }) {
+    // Mode REST: autentikasi ke backend FastAPI (POST /auth/login).
+    if (!config.ENABLE_MOCK) {
+      let res;
+      try {
+        res = await fetch(`${config.API_BASE_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+      } catch {
+        throw new Error('Tidak dapat terhubung ke server. Coba lagi.');
+      }
+      if (!res.ok) {
+        let msg = 'Username atau password salah.';
+        try {
+          const err = await res.json();
+          if (err?.detail) msg = err.detail;
+        } catch {
+          /* abaikan */
+        }
+        throw new Error(msg);
+      }
+      const data = await res.json(); // { token, user }
+      const session = { user: data.user, token: data.token, issuedAt: Date.now() };
+      storage.set(SESSION, session);
+      return session;
+    }
+
+    // Mode mock: cek dari users.json di sisi klien.
     const { items } = await repo.list({ search: username });
     const user = items.find(
       (u) => (u.username === username || u.email === username) && u.password === password

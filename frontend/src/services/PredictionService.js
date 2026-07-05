@@ -10,15 +10,38 @@ import predictions from '../assets/mock/prediction.json';
 const repo = createRepository('predictions', predictions, { searchable: ['nama', 'predicted_label'] });
 
 export const PredictionService = {
-  history(params = {}) {
+  async history(params = {}) {
+    // Mode REST: GET /predictions (backend mengembalikan array).
+    if (!config.ENABLE_MOCK) {
+      const res = await fetch(`${config.API_BASE_URL}/predictions?limit=${params.pageSize || 20}`);
+      if (!res.ok) return { items: [], total: 0 };
+      let items = await res.json();
+      if (params.search) {
+        const q = String(params.search).toLowerCase();
+        items = items.filter(
+          (p) => p.nama?.toLowerCase().includes(q) || p.predicted_label?.toLowerCase().includes(q)
+        );
+      }
+      return { items, total: items.length };
+    }
     return repo.list({ sortBy: 'id', sortDir: 'desc', ...params });
   },
 
   /**
-   * Simulasi prediksi lokal berbasis aturan sederhana pada fitur input.
-   * Hanya untuk demo frontend; hasil sebenarnya nanti dari model di backend.
+   * Prediksi. Mode REST: POST /predict (model Random Forest di backend).
+   * Mode mock: simulasi aturan sederhana di sisi klien.
    */
   async predict(input) {
+    if (!config.ENABLE_MOCK) {
+      const res = await fetch(`${config.API_BASE_URL}/predict`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      });
+      if (!res.ok) throw new Error('Gagal menjalankan prediksi.');
+      return res.json(); // { nama, predicted, predicted_label, confidence, probabilities }
+    }
+
     const skor =
       (Number(input.aspirasi_urbanisasi) || 0) * 2 +
       (Number(input.persepsi_peluang_kota) || 0) -

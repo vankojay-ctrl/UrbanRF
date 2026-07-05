@@ -1,5 +1,6 @@
 import { createRepository } from '../repositories/createRepository.js';
 import { AuditService } from './AuditService.js';
+import { config } from '../config/config.js';
 import respondents from '../assets/mock/respondent.json';
 
 /**
@@ -67,8 +68,22 @@ export const RespondentService = {
     return created;
   },
 
-  /** Statistik ringkas untuk dashboard (dihitung dari data aktual). */
+  /** Statistik ringkas (total/training/testing/distribusi). */
   async stats() {
+    // Mode REST: ambil dari /dashboard (backend menghitung dari seluruh data,
+    // menghindari batas pagination GET /respondents).
+    if (!config.ENABLE_MOCK) {
+      const res = await fetch(`${config.API_BASE_URL}/dashboard`);
+      if (res.ok) {
+        const d = await res.json();
+        return {
+          total: d.cards.total_responden,
+          training: d.cards.data_training,
+          testing: d.cards.data_testing,
+          distribution: (d.distribution || []).map((x) => x.count),
+        };
+      }
+    }
     const { items } = await repo.list();
     const total = items.length;
     const training = items.filter((r) => r.dataset === 'training').length;

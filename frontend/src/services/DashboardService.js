@@ -9,6 +9,14 @@ import { config } from '../config/config.js';
  */
 export const DashboardService = {
   async overview({ dataset = 'all' } = {}) {
+    // Mode REST: ambil payload dashboard yang sudah diagregasi backend.
+    if (!config.ENABLE_MOCK) {
+      const res = await fetch(`${config.API_BASE_URL}/dashboard`);
+      if (!res.ok) throw new Error('Gagal memuat data dashboard.');
+      const data = await res.json();
+      return { ...data, filteredTotal: data.cards?.total_responden ?? 0 };
+    }
+
     const [stats, latest, summary, featureImportance] = await Promise.all([
       RespondentService.stats(),
       RespondentService.latest(5),
